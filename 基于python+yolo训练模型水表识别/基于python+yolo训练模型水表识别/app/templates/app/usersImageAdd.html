@@ -1,0 +1,95 @@
+﻿{% extends "app/layout.html" %}
+
+{% block content %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="main-panel">
+    <div class="content-wrapper">
+        <div class="page-header">
+            <h3 class="page-title"> 图片添加 </h3>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/usersImage">水表列表</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">图片添加</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="row">
+
+
+            <div class="col-md-12 grid-margin stretch-card">
+                <div class="card">
+                    <div class="card-body">
+
+                        <form class="forms-sample" method="post" action="" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+
+                            <div class="form-group row">
+                                <label for="exampleInputEmail2" class="col-sm-3 col-form-label">图片：</label>
+                                <div class="col-sm-9">
+                                    <input type="file" class="form-control" name="ImageName" placeholder="Email">
+                                </div>
+                            </div>
+
+
+                            <button type="submit" class="btn btn-primary mr-2">添加</button>
+                            <button type="reset" class="btn btn-light btn-fw">取消</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}

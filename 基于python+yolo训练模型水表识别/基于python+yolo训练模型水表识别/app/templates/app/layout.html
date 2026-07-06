@@ -1,0 +1,318 @@
+
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>基于python+yolo训练模型水表识别</title>
+    <link rel="stylesheet" href="../../static/app/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="../../static/app/css/vendor.bundle.base.css">
+
+    <link rel="stylesheet" href="../../static/app/css/jquery-jvectormap.css">
+    <link rel="stylesheet" href="../../static/app/css/flag-icon.min.css">
+    <link rel="stylesheet" href="../../static/app/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../../static/app/css/owl.theme.default.min.css">
+
+    <link rel="stylesheet" href="../../static/app/css/style.css">
+    <!-- End layout styles -->
+
+    <style type="text/css">
+        /* Chart.js */
+        @keyframes chartjs-render-animation {
+            from {
+                opacity: .99
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        .chartjs-render-monitor {
+            animation: chartjs-render-animation 1ms
+        }
+
+        .chartjs-size-monitor, .chartjs-size-monitor-expand, .chartjs-size-monitor-shrink {
+            position: absolute;
+            direction: ltr;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+            visibility: hidden;
+            z-index: -1
+        }
+
+            .chartjs-size-monitor-expand > div {
+                position: absolute;
+                width: 1000000px;
+                height: 1000000px;
+                left: 0;
+                top: 0
+            }
+
+            .chartjs-size-monitor-shrink > div {
+                position: absolute;
+                width: 200%;
+                height: 200%;
+                left: 0;
+                top: 0
+            }
+    </style>
+</head>
+<body>
+    <div class="container-scroller">
+
+        <nav class="sidebar sidebar-offcanvas" id="sidebar">
+            <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
+                <h4>yolo水表识别系统</h4>
+
+            </div>
+            <ul class="nav">
+                <li class="nav-item profile">
+                    <div class="profile-desc">
+                        <div class="profile-pic">
+                            <div class="count-indicator">
+                                <img class="img-xs rounded-circle " src="../../static/app/picture/1.jpg" />
+                                <span class="count bg-success"></span>
+                            </div>
+                            <div class="profile-name">
+                                <h5 class="mb-0 font-weight-normal">欢迎用户到来</h5>
+                                <span>{{request.session.userName}}</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </li>
+                <li class="nav-item nav-category">
+                    <span class="nav-link">系统导航</span>
+                </li>
+
+
+
+                {% if request.session.userType == '管理员' %}
+                <li class="nav-item menu-items">
+                    <a class="nav-link" href="/adminUsers">
+                        <span class="menu-icon">
+                            <i class="mdi mdi-speedometer"></i>
+                        </span>
+                        <span class="menu-title">用户管理</span>
+                    </a>
+                </li>
+
+                <li class="nav-item menu-items">
+                    <a class="nav-link" href="/adminUsersRecognition">
+                        <span class="menu-icon">
+                            <i class="mdi mdi-laptop"></i>
+                        </span>
+                        <span class="menu-title">识别结果</span>
+                    </a>
+                </li>
+                {% endif %}
+
+
+                {% if request.session.userType == '普通用户' %}
+
+                <li class="nav-item menu-items">
+                    <a class="nav-link" href="/usersImage">
+                        <span class="menu-icon">
+                            <i class="mdi mdi-playlist-play"></i>
+                        </span>
+                        <span class="menu-title">水表图像</span>
+                    </a>
+                </li>
+                <li class="nav-item menu-items">
+                    <a class="nav-link" href="/usersRecognition">
+                        <span class="menu-icon">
+                            <i class="mdi mdi-table-large"></i>
+                        </span>
+                        <span class="menu-title">水表读取</span>
+                    </a>
+                </li>
+
+
+                {% endif %}
+
+
+                <li class="nav-item menu-items">
+                    <a class="nav-link" href="/logout">
+                        <span class="menu-icon">
+                            <i class="mdi mdi-chart-bar"></i>
+                        </span>
+                        <span class="menu-title">退出系统</span>
+                    </a>
+                </li>
+
+
+            </ul>
+        </nav>
+
+
+
+
+        <div class="container-fluid page-body-wrapper">
+            <nav class="navbar p-0 fixed-top d-flex flex-row">
+                <div class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
+                    <a class="navbar-brand brand-logo-mini" href="">
+                        <img src="../../static/app/picture/1.jpg" />
+                    </a>
+                </div>
+                <div class="navbar-menu-wrapper flex-grow d-flex align-items-stretch">
+                    <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                        <span class="mdi mdi-menu"></span>
+                    </button>
+
+
+
+                    <ul class="navbar-nav navbar-nav-right">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" id="profileDropdown" href="#" data-toggle="dropdown">
+                                <div class="navbar-profile">
+                                    <p class="mb-0 d-none d-sm-block navbar-profile-name"> {{userName}} </p>
+                                    <i class="mdi mdi-menu-down d-none d-sm-block"></i>
+                                </div>
+                            </a>
+
+                            <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="profileDropdown">
+                                <h6 class="p-3 mb-0">个人操作</h6>
+                                <div class="dropdown-divider"></div>
+
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item preview-item">
+                                    <div class="preview-thumbnail">
+                                        <div class="preview-icon bg-dark rounded-circle">
+                                            <i class="mdi mdi-logout text-danger"></i>
+                                        </div>
+                                    </div>
+                                    <div class="preview-item-content">
+                                        <p class="preview-subject mb-1">退出系统</p>
+                                    </div>
+                                </a>
+
+                            </div>
+                        </li>
+                    </ul>
+                    <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+                        <span class="mdi mdi-format-line-spacing"></span>
+                    </button>
+                </div>
+            </nav>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            {% block content %}{% endblock %}
+
+
+
+
+
+
+
+
+
+
+            <!-- partial -->
+            <!-- main-panel ends -->
+        </div>
+        <!-- page-body-wrapper ends -->
+
+
+
+
+    </div>
+    <!-- container-scroller -->
+    <!-- plugins:js -->
+    <script src="../../static/app/js/vendor.bundle.base.js"></script>
+    <!-- endinject -->
+    <!-- Plugin js for this page -->
+    <script src="../../static/app/js/Chart.min.js"></script>
+    <script src="../../static/app/js/progressbar.min.js"></script>
+    <script src="../../static/app/js/jquery-jvectormap.min.js"></script>
+    <script src="../../static/app/js/jquery-jvectormap-world-mill-en.js"></script>
+    <script src="../../static/app/js/owl.carousel.min.js"></script>
+    <!-- End plugin js for this page -->
+    <!-- inject:js -->
+    <script src="../../static/app/js/off-canvas.js"></script>
+    <script src="../../static/app/js/hoverable-collapse.js"></script>
+    <script src="../../static/app/js/misc.js"></script>
+    <script src="../../static/app/js/settings.js"></script>
+    <script src="../../static/app/js/todolist.js"></script>
+    <!-- endinject -->
+    <!-- Custom js for this page -->
+    <script src="../../static/app/js/dashboard.js"></script>
+    <!-- End custom js for this page -->
+
+    <div class="jvectormap-tip"></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

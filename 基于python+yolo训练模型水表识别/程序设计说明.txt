@@ -1,0 +1,54 @@
+﻿基于Python+yolo水表识别
+框架html + css + jquery + python3.8 + django + MySQL
+
+
+数据库用户名密码端口
+root
+123456789
+3308
+
+用户类型
+管理员
+admin
+123456
+
+普通用户
+qqq
+123456
+
+
+模块介绍
+审稿人
+登录注册
+投稿人管理   （用户管理）    
+文章管理
+期刊管理 
+退出系统
+
+投稿人
+登录注册
+个人中心
+我的文章     （有个草稿箱功能，如果用户退出草稿箱失效，没退出保存）
+文章预览     （有个草稿箱功能，如果用户退出草稿箱失效，没退出保存）
+期刊预览
+退出系统
+
+
+数据库设计waterMeter
+Users(用户表)
+Id UserName(用户名)  PWD(密码)  UserType(用户类型：0管理员、1普通用户)
+
+
+ImageList
+Id UserId ImageName CreateTime 
+
+
+RecognitionList
+Id UserId ImageListId RecognitionResult RecongnitionTime 
+ 
+
+python detect_yolov5.py --weights d:yolov5s.pt --source 
+
+
+
+

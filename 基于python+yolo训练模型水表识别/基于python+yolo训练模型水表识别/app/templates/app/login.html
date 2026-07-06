@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title> 基于python+yolo训练模型水表识别 </title>
+
+    <link rel="stylesheet" href="../../static/app/css/materialdesignicons.min.css">
+    <link rel="stylesheet" href="../../static/app/css/vendor.bundle.base.css">
+
+    <link rel="stylesheet" href="../../static/app/css/style.css">
+
+
+</head>
+<body>
+    <div class="container-scroller">
+        <div class="container-fluid page-body-wrapper full-page-wrapper">
+            <div class="row w-100 m-0">
+                <div class="content-wrapper full-page-wrapper d-flex align-items-center auth login-bg">
+                    <div class="card col-lg-4 mx-auto">
+                        <div class="card-body px-5 py-5">
+                            <h3 class="card-title text-left mb-3">用户登录</h3>
+
+                            <form action="" method="post">
+                                {% csrf_token %}
+
+
+                                <div class="form-group">
+                                    <label>用户名 *</label>
+                                    <input type="text" name="UserName" class="form-control p_input">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>密码 *</label>
+                                    <input type="password" name="PWD" class="form-control p_input">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>类型 *</label>
+                                    <select type="password" name="UserType" class="form-control p_input">
+
+                                        <option value="普通用户">普通用户</option>
+                                        <option value="管理员">管理员</option>
+
+                                    </select>
+                                </div>
+
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary btn-block enter-btn">登录</button>
+                                </div>
+
+                                <p class="sign-up">还没有账户?<a href="/regsiter"> 注册 </a></p>
+                            </form>
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../../static/app/js/vendor.bundle.base.js"></script>
+    <script src="../../static/app/js/off-canvas.js"></script>
+    <script src="../../static/app/js/hoverable-collapse.js"></script>
+    <script src="../../static/app/js/misc.js"></script>
+    <script src="../../static/app/js/settings.js"></script>
+    <script src="../../static/app/js/todolist.js"></script>
+
+</body>
+</html>

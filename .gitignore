@@ -1,0 +1,39 @@
+# Python virtual environments
+env/
+env1/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE files
+.idea/
+.vs/
+*.sln.docstates
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build artifacts
+obj/
+bin/
+
+# VS Code
+.vscode/
+
+# Python installer
+python-3.8.10-amd64.exe
+python-3.*.exe
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Database
+# *.sql  # keep SQL dumps as they contain project schema/data
+
+# Logs
+*.log

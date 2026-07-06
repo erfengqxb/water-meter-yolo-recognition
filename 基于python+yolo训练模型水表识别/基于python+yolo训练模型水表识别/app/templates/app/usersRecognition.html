@@ -1,0 +1,111 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="main-panel">
+    <div class="content-wrapper">
+        <div class="page-header">
+            <h3 class="page-title"> 图片识别 </h3>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/usersImage">水表列表</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">图片识别</li>
+                </ol>
+            </nav>
+        </div>
+        <div class="row">
+
+
+            <div class="col-md-12 grid-margin stretch-card">
+                <div class="card">
+                    <div class="card-body">
+
+                        <form class="forms-sample" method="post" action="/usersRecognition" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <div class="form-group row">
+                                <div class="col-sm-6">
+                                    当前用户上传图片：
+                                    <select class="form-control" name="ImageName" placeholder="">
+
+                                        {% for item in datas %}
+                                        <option value="{{item.Id}}">{{item.ImageName}}</option>
+                                        {% endfor %}
+
+                                    </select>
+                                </div>
+                                <div class="col-sm-6">
+                                    <button class="btn btn-warning btn-rounded btn-fw" style="margin-top: 24px;">开始识别</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group row">
+                                <div class="col-sm-6">
+                                    <textarea rows="36" class="form-control" placeholder="">{{result}}</textarea>
+                                </div>
+                                <div class="col-sm-6">
+                                    <img src="../../static/app/uploads/{{images}}" style="height:526px" class="form-control">
+                                </div>
+                            </div>
+
+
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}

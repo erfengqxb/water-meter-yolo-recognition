@@ -1,0 +1,397 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <Name>基于python+yolo训练模型水表识别</Name>
+    <RootNamespace>基于python+yolo训练模型水表识别</RootNamespace>
+    <SuppressEnvironmentCreationPrompt>True</SuppressEnvironmentCreationPrompt>
+    <SuppressConfigureTestFrameworkPrompt>true</SuppressConfigureTestFrameworkPrompt>
+    <InterpreterId>Global|PythonCore|3.8</InterpreterId>
+    <SuppressPackageInstallationPrompt>True</SuppressPackageInstallationPrompt>
+    <IsWindowsApplication>False</IsWindowsApplication>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>76802613-d76b-4394-b9cf-8e6686f49056</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <ProjectTypeGuids>{5F0BE9CA-D677-4A4D-8806-6076C0FAAD37};{349c5851-65df-11da-9384-00065b846f21};{888888a0-9f3d-457c-b088-3a5042f75d52}</ProjectTypeGuids>
+    <StartupFile>manage.py</StartupFile>
+    <SearchPath>
+    </SearchPath>
+    <WorkingDirectory>.</WorkingDirectory>
+    <WebBrowserUrl>http://localhost</WebBrowserUrl>
+    <LaunchProvider>Django launcher</LaunchProvider>
+    <DjangoSettingsModule>基于python_yolo训练模型水表识别.settings</DjangoSettingsModule>
+    <OutputPath>.</OutputPath>
+    <SuppressCollectPythonCloudServiceFiles>true</SuppressCollectPythonCloudServiceFiles>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="app\core\mysqlHelper.py" />
+    <Compile Include="app\core\yolotrain\models\common.py" />
+    <Compile Include="app\core\yolotrain\models\experimental.py" />
+    <Compile Include="app\core\yolotrain\models\export.py" />
+    <Compile Include="app\core\yolotrain\models\yolo.py" />
+    <Compile Include="app\core\yolotrain\models\__init__.py" />
+    <Compile Include="app\core\yolotrain\yolotrainUtil.py" />
+    <Compile Include="app\core\yolotrain\yolov5\detect_yolov5.py" />
+    <Compile Include="app\core\yolotrain\yolov5\export.py" />
+    <Compile Include="app\core\yolotrain\yolov5\hubconf.py" />
+    <Compile Include="app\core\yolotrain\yolov5\models\common.py" />
+    <Compile Include="app\core\yolotrain\yolov5\models\experimental.py" />
+    <Compile Include="app\core\yolotrain\yolov5\models\tf.py" />
+    <Compile Include="app\core\yolotrain\yolov5\models\yolo.py" />
+    <Compile Include="app\core\yolotrain\yolov5\models\__init__.py" />
+    <Compile Include="app\core\yolotrain\yolov5\train.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\activations.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\augmentations.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\autoanchor.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\autobatch.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\aws\resume.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\aws\__init__.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\benchmarks.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\callbacks.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\datasets.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\downloads.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\flask_rest_api\example_request.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\flask_rest_api\restapi.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\general.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\loggers\wandb\log_dataset.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\loggers\wandb\sweep.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\loggers\wandb\wandb_utils.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\loggers\wandb\__init__.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\loggers\__init__.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\loss.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\metrics.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\plots.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\torch_utils.py" />
+    <Compile Include="app\core\yolotrain\yolov5\utils\__init__.py" />
+    <Compile Include="app\core\yolotrain\yolov5\val.py" />
+    <Compile Include="app\dao\ImagelistDao.py" />
+    <Compile Include="app\dao\RecognitionlistDao.py" />
+    <Compile Include="app\dao\UsersDao.py" />
+    <Compile Include="app\entity\Imagelist.py" />
+    <Compile Include="app\entity\Recognitionlist.py" />
+    <Compile Include="app\entity\Users.py" />
+    <Compile Include="app\forms.py" />
+    <Compile Include="app\models1.py" />
+    <Compile Include="app\tests.py" />
+    <Compile Include="app\views.py" />
+    <Compile Include="app\__init__.py" />
+    <Compile Include="app\migrations\__init__.py" />
+    <Compile Include="manage.py" />
+    <Compile Include="基于python_yolo训练模型水表识别\__init__.py" />
+    <Compile Include="基于python_yolo训练模型水表识别\settings.py" />
+    <Compile Include="基于python_yolo训练模型水表识别\urls.py" />
+    <Compile Include="基于python_yolo训练模型水表识别\wsgi.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="app\" />
+    <Folder Include="app\core\yolotrain\" />
+    <Folder Include="app\core\yolotrain\data\" />
+    <Folder Include="app\core\yolotrain\data\images\" />
+    <Folder Include="app\core\yolotrain\data\result\" />
+    <Folder Include="app\core\yolotrain\data\scripts\" />
+    <Folder Include="app\core\yolotrain\data\videos\" />
+    <Folder Include="app\core\yolotrain\models\" />
+    <Folder Include="app\core\yolotrain\models\hub\" />
+    <Folder Include="app\core\yolotrain\models\__pycache__\" />
+    <Folder Include="app\core\yolotrain\weights\" />
+    <Folder Include="app\core\yolotrain\yolov5\" />
+    <Folder Include="app\core\yolotrain\yolov5\.github\" />
+    <Folder Include="app\core\yolotrain\yolov5\.github\ISSUE_TEMPLATE\" />
+    <Folder Include="app\core\yolotrain\yolov5\.github\workflows\" />
+    <Folder Include="app\core\yolotrain\yolov5\.vs\" />
+    <Folder Include="app\core\yolotrain\yolov5\.vs\yolov5\" />
+    <Folder Include="app\core\yolotrain\yolov5\.vs\yolov5\FileContentIndex\" />
+    <Folder Include="app\core\yolotrain\yolov5\.vs\yolov5\v17\" />
+    <Folder Include="app\core\yolotrain\yolov5\data\" />
+    <Folder Include="app\core\yolotrain\yolov5\data\hyps\" />
+    <Folder Include="app\core\yolotrain\yolov5\data\images\" />
+    <Folder Include="app\core\yolotrain\yolov5\data\scripts\" />
+    <Folder Include="app\core\yolotrain\yolov5\models\" />
+    <Folder Include="app\core\yolotrain\yolov5\models\hub\" />
+    <Folder Include="app\core\yolotrain\yolov5\models\__pycache__\" />
+    <Folder Include="app\core\yolotrain\yolov5\runs\" />
+    <Folder Include="app\core\yolotrain\yolov5\runs\detect\" />
+    <Folder Include="app\core\yolotrain\yolov5\runs\detect\exp\" />
+    <Folder Include="app\core\yolotrain\yolov5\utils\" />
+    <Folder Include="app\core\yolotrain\yolov5\utils\aws\" />
+    <Folder Include="app\core\yolotrain\yolov5\utils\flask_rest_api\" />
+    <Folder Include="app\core\yolotrain\yolov5\utils\google_app_engine\" />
+    <Folder Include="app\core\yolotrain\yolov5\utils\loggers\" />
+    <Folder Include="app\core\yolotrain\yolov5\utils\loggers\wandb\" />
+    <Folder Include="app\core\yolotrain\yolov5\utils\__pycache__\" />
+    <Folder Include="app\core\yolotrain\yolov5\__pycache__\" />
+    <Folder Include="app\migrations\" />
+    <Folder Include="app\entity\" />
+    <Folder Include="app\dao\" />
+    <Folder Include="app\core\" />
+    <Folder Include="app\static\" />
+    <Folder Include="app\static\app\" />
+    <Folder Include="app\static\app\css\" />
+    <Folder Include="app\static\app\font\" />
+    <Folder Include="app\static\app\image\" />
+    <Folder Include="app\static\app\js\" />
+    <Folder Include="app\static\app\uploads\" />
+    <Folder Include="app\static\app\picture\" />
+    <Folder Include="app\templates\" />
+    <Folder Include="app\templates\app\" />
+    <Folder Include="基于python_yolo训练模型水表识别\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="app\best.pt" />
+    <Content Include="app\bestexp7.pt" />
+    <Content Include="app\core\yolotrain\data\argoverse_hd.yaml" />
+    <Content Include="app\core\yolotrain\data\coco.yaml" />
+    <Content Include="app\core\yolotrain\data\coco128.yaml" />
+    <Content Include="app\core\yolotrain\data\hyp.finetune.yaml" />
+    <Content Include="app\core\yolotrain\data\hyp.scratch.yaml" />
+    <Content Include="app\core\yolotrain\data\scripts\get_argoverse_hd.sh" />
+    <Content Include="app\core\yolotrain\data\scripts\get_coco.sh" />
+    <Content Include="app\core\yolotrain\data\scripts\get_voc.sh" />
+    <Content Include="app\core\yolotrain\data\videos\10s.mp4" />
+    <Content Include="app\core\yolotrain\data\voc.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\anchors.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov3-spp.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov3-tiny.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov3.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5-fpn.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5-p2.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5-p6.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5-p7.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5-panet.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5l6.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5m6.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5s-transformer.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5s6.yaml" />
+    <Content Include="app\core\yolotrain\models\hub\yolov5x6.yaml" />
+    <Content Include="app\core\yolotrain\models\yolov5l.yaml" />
+    <Content Include="app\core\yolotrain\models\yolov5m.yaml" />
+    <Content Include="app\core\yolotrain\models\yolov5s.yaml" />
+    <Content Include="app\core\yolotrain\models\yolov5x.yaml" />
+    <Content Include="app\core\yolotrain\models\__pycache__\common.cpython-37.pyc" />
+    <Content Include="app\core\yolotrain\models\__pycache__\common.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\models\__pycache__\experimental.cpython-37.pyc" />
+    <Content Include="app\core\yolotrain\models\__pycache__\experimental.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\models\__pycache__\yolo.cpython-37.pyc" />
+    <Content Include="app\core\yolotrain\models\__pycache__\__init__.cpython-37.pyc" />
+    <Content Include="app\core\yolotrain\models\__pycache__\__init__.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\weights\best.pt" />
+    <Content Include="app\core\yolotrain\weights\bestexp7.pt" />
+    <Content Include="app\core\yolotrain\weights\yolov5s.pt" />
+    <Content Include="app\core\yolotrain\yolov5\.dockerignore" />
+    <Content Include="app\core\yolotrain\yolov5\.gitattributes" />
+    <Content Include="app\core\yolotrain\yolov5\.github\CODE_OF_CONDUCT.md" />
+    <Content Include="app\core\yolotrain\yolov5\.github\dependabot.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\ISSUE_TEMPLATE\bug-report.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\ISSUE_TEMPLATE\config.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\ISSUE_TEMPLATE\feature-request.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\ISSUE_TEMPLATE\question.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\PULL_REQUEST_TEMPLATE.md" />
+    <Content Include="app\core\yolotrain\yolov5\.github\SECURITY.md" />
+    <Content Include="app\core\yolotrain\yolov5\.github\workflows\ci-testing.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\workflows\codeql-analysis.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\workflows\greetings.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\workflows\rebase.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.github\workflows\stale.yml" />
+    <Content Include="app\core\yolotrain\yolov5\.gitignore" />
+    <Content Include="app\core\yolotrain\yolov5\.pre-commit-config.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\.vs\ProjectSettings.json" />
+    <Content Include="app\core\yolotrain\yolov5\.vs\PythonSettings.json" />
+    <Content Include="app\core\yolotrain\yolov5\.vs\slnx.sqlite" />
+    <Content Include="app\core\yolotrain\yolov5\.vs\VSWorkspaceState.json" />
+    <Content Include="app\core\yolotrain\yolov5\.vs\yolov5\FileContentIndex\10aebd48-98cd-42d5-a4a5-ed9e45bab5ac.vsidx" />
+    <Content Include="app\core\yolotrain\yolov5\.vs\yolov5\v17\DocumentLayout.json" />
+    <Content Include="app\core\yolotrain\yolov5\1.txt" />
+    <Content Include="app\core\yolotrain\yolov5\13.8.10.txt" />
+    <Content Include="app\core\yolotrain\yolov5\CONTRIBUTING.md" />
+    <Content Include="app\core\yolotrain\yolov5\data\Argoverse.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\coco.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\coco128.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\GlobalWheat2020.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\hyps\hyp.Objects365.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\hyps\hyp.scratch-high.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\hyps\hyp.scratch-low.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\hyps\hyp.scratch-med.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\hyps\hyp.VOC.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\images\bus.jpg" />
+    <Content Include="app\core\yolotrain\yolov5\data\images\zidane.jpg" />
+    <Content Include="app\core\yolotrain\yolov5\data\Objects365.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\scripts\download_weights.sh" />
+    <Content Include="app\core\yolotrain\yolov5\data\scripts\get_coco.sh" />
+    <Content Include="app\core\yolotrain\yolov5\data\scripts\get_coco128.sh" />
+    <Content Include="app\core\yolotrain\yolov5\data\SKU-110K.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\VisDrone.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\VOC.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\data\xView.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\Dockerfile" />
+    <Content Include="app\core\yolotrain\yolov5\LICENSE" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\anchors.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov3-spp.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov3-tiny.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov3.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5-bifpn.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5-fpn.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5-p2.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5-p34.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5-p6.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5-p7.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5-panet.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5l6.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5m6.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5n6.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5s-ghost.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5s-transformer.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5s6.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\hub\yolov5x6.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\yolov5l.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\yolov5m.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\yolov5n.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\yolov5s.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\yolov5x.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\models\__pycache__\common.cpython-36.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\models\__pycache__\common.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\models\__pycache__\common.cpython-39.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\models\__pycache__\experimental.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\models\__pycache__\yolo.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\models\__pycache__\__init__.cpython-36.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\models\__pycache__\__init__.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\models\__pycache__\__init__.cpython-39.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\README.md" />
+    <Content Include="app\core\yolotrain\yolov5\requirements - Copy.txt" />
+    <Content Include="app\core\yolotrain\yolov5\requirements.txt" />
+    <Content Include="app\core\yolotrain\yolov5\runs\detect\exp\1.jpg" />
+    <Content Include="app\core\yolotrain\yolov5\setup.cfg" />
+    <Content Include="app\core\yolotrain\yolov5\tutorial.ipynb" />
+    <Content Include="app\core\yolotrain\yolov5\utils\aws\mime.sh" />
+    <Content Include="app\core\yolotrain\yolov5\utils\aws\userdata.sh" />
+    <Content Include="app\core\yolotrain\yolov5\utils\flask_rest_api\README.md" />
+    <Content Include="app\core\yolotrain\yolov5\utils\google_app_engine\additional_requirements.txt" />
+    <Content Include="app\core\yolotrain\yolov5\utils\google_app_engine\app.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\utils\google_app_engine\Dockerfile" />
+    <Content Include="app\core\yolotrain\yolov5\utils\loggers\wandb\README.md" />
+    <Content Include="app\core\yolotrain\yolov5\utils\loggers\wandb\sweep.yaml" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\augmentations.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\autoanchor.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\datasets.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\downloads.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\general.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\metrics.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\plots.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\torch_utils.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\utils\__pycache__\__init__.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\__pycache__\detect_yolov5.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\__pycache__\export.cpython-38.pyc" />
+    <Content Include="app\core\yolotrain\yolov5\__pycache__\val.cpython-39.pyc" />
+    <Content Include="app\static\app\css\flag-icon.min.css" />
+    <Content Include="app\static\app\css\jquery-jvectormap.css" />
+    <Content Include="app\static\app\css\materialdesignicons.min.css" />
+    <Content Include="app\static\app\css\owl.carousel.min.css" />
+    <Content Include="app\static\app\css\owl.theme.default.min.css" />
+    <Content Include="app\static\app\css\select2-bootstrap.min.css" />
+    <Content Include="app\static\app\css\select2.min.css" />
+    <Content Include="app\static\app\css\style.css" />
+    <Content Include="app\static\app\css\vendor.bundle.base.css" />
+    <Content Include="app\static\app\font\materialdesignicons-webfont.eot" />
+    <Content Include="app\static\app\font\materialdesignicons-webfont.ttf" />
+    <Content Include="app\static\app\font\materialdesignicons-webfont.woff" />
+    <Content Include="app\static\app\font\materialdesignicons-webfont.woff2" />
+    <Content Include="app\static\app\font\Rubik-Bold.ttf" />
+    <Content Include="app\static\app\font\Rubik-Light.ttf" />
+    <Content Include="app\static\app\font\Rubik-Medium.ttf" />
+    <Content Include="app\static\app\font\Rubik-Regular.ttf" />
+    <Content Include="app\static\app\js\chart.js" />
+    <Content Include="app\static\app\js\Chart.min.js" />
+    <Content Include="app\static\app\js\dashboard.js" />
+    <Content Include="app\static\app\js\file-upload.js" />
+    <Content Include="app\static\app\js\hoverable-collapse.js" />
+    <Content Include="app\static\app\js\jquery-jvectormap-world-mill-en.js" />
+    <Content Include="app\static\app\js\jquery-jvectormap.min.js" />
+    <Content Include="app\static\app\js\misc.js" />
+    <Content Include="app\static\app\js\off-canvas.js" />
+    <Content Include="app\static\app\js\owl.carousel.min.js" />
+    <Content Include="app\static\app\js\progressbar.min.js" />
+    <Content Include="app\static\app\js\select2.js" />
+    <Content Include="app\static\app\js\select2.min.js" />
+    <Content Include="app\static\app\js\settings.js" />
+    <Content Include="app\static\app\js\todolist.js" />
+    <Content Include="app\static\app\js\typeahead.bundle.min.js" />
+    <Content Include="app\static\app\js\typeahead.js" />
+    <Content Include="app\static\app\js\vendor.bundle.base.js" />
+    <Content Include="app\static\app\picture\1.jpg" />
+    <Content Include="app\static\app\image\Login_bg.jpg" />
+    <Content Include="app\templates\app\adminUsersRecognition.html" />
+    <Content Include="app\templates\app\adminUsersEdit.html" />
+    <Content Include="app\templates\app\adminUsersAdd.html" />
+    <Content Include="app\templates\app\regsiter.html" />
+    <Content Include="app\templates\app\usersImageAdd.html" />
+    <Content Include="app\templates\app\usersImageEdit.html" />
+    <Content Include="app\templates\app\usersRecognition.html" />
+    <Content Include="app\yolov5s.pt" />
+    <Content Include="requirements.txt" />
+    <Content Include="db.sqlite3" />
+    <Content Include="app\templates\app\usersImage.html" />
+    <Content Include="app\templates\app\adminUsers.html" />
+    <Content Include="app\templates\app\layout.html" />
+    <Content Include="app\templates\app\login.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="readme.html">
+      <SubType>WebBrowser</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <InterpreterReference Include="Global|PythonCore|3.8" />
+    <InterpreterReference Include="Global|PythonCore|3.9" />
+    <InterpreterReference Include="MSBuild|env1|C:\Users\Honey\Desktop\基于python+yolo训练模型水表识别\基于python+yolo训练模型水表识别\基于python+yolo训练模型水表识别\基于python+yolo训练模型水表识别.pyproj" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.Django.targets" />
+  <!-- Specify pre- and post-build commands in the BeforeBuild and 
+       AfterBuild targets below. -->
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <AutoAssignPort>True</AutoAssignPort>
+          <UseCustomServer>True</UseCustomServer>
+          <CustomServerUrl>http://localhost</CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}" User="">
+        <WebProjectProperties>
+          <StartPageUrl>
+          </StartPageUrl>
+          <StartAction>CurrentPage</StartAction>
+          <AspNetDebugging>True</AspNetDebugging>
+          <SilverlightDebugging>False</SilverlightDebugging>
+          <NativeDebugging>False</NativeDebugging>
+          <SQLDebugging>False</SQLDebugging>
+          <ExternalProgram>
+          </ExternalProgram>
+          <StartExternalURL>
+          </StartExternalURL>
+          <StartCmdLineArguments>
+          </StartCmdLineArguments>
+          <StartWorkingDirectory>
+          </StartWorkingDirectory>
+          <EnableENC>False</EnableENC>
+          <AlwaysStartWebServerOnDebug>False</AlwaysStartWebServerOnDebug>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>
